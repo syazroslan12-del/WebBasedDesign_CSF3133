@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive CGPA Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .course-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 8px;
+      font-size: 14px;
+      width: 100%;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 5px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f4f4f4;
+      border-radius: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>CGPA Calculator</h2>
+
+  <!-- Student Name Input -->
+  <div class="form-group">
+    <label for="studentName"><strong>Student Name:</strong></label>
+    <input type="text" id="studentName" placeholder="e.g., Aisyah">
+  </div>
+
+  <!-- Dynamic Course Inputs -->
+  <div id="courseList">
+    <label><strong>Courses (Credit Hours & Grade Points):</strong></label>
+    <div class="course-row">
+      <input type="number" class="credit-input" placeholder="Credit Hours (e.g., 3)" min="1">
+      <input type="number" class="grade-input" placeholder="Grade Point (e.g., 3.50)" step="0.01" min="0" max="4">
+    </div>
+  </div>
+
+  <button type="button" onclick="addCourse()">+ Add Another Course</button>
+  <button type="button" onclick="calculateCGPA()">Calculate CGPA</button>
+
+  <!-- Area to display the results -->
+  <div id="result"></div>
+
+  <script>
+    // Function to add a new course input row
+    function addCourse() {
+      const courseList = document.getElementById("courseList");
+      const newRow = document.createElement("div");
+      newRow.className = "course-row";
+      newRow.innerHTML = `
+        <input type="number" class="credit-input" placeholder="Credit Hours" min="1">
+        <input type="number" class="grade-input" placeholder="Grade Point" step="0.01" min="0" max="4">
+      `;
+      courseList.appendChild(newRow);
+    }
+
+    function calculateCGPA() {
+      const studentName = document.getElementById("studentName").value.trim() || "Student";
+      const creditInputs = document.querySelectorAll(".credit-input");
+      const gradeInputs = document.querySelectorAll(".grade-input");
+
+      // 1. Collect inputs and store course details as objects in an array
+      const courses = [];
+      for (let i = 0; i < creditInputs.length; i++) {
+        const creditHours = parseFloat(creditInputs[i].value);
+        const gradePoint = parseFloat(gradeInputs[i].value);
+
+        // Only add valid filled-in rows
+        if (!isNaN(creditHours) && !isNaN(gradePoint) && creditHours > 0) {
+          courses.push({ creditHours, gradePoint });
+        }
+      }
+
+      if (courses.length === 0) {
+        alert("Please enter at least one valid course.");
+        return;
+      }
+
+      let totalCreditHours = 0;
+      let totalGradePoints = 0;
+
+      // 3. Loop through the courses array to calculate totals
+      for (let i = 0; i < courses.length; i++) {
+        totalCreditHours += courses[i].creditHours;
+        totalGradePoints += courses[i].creditHours * courses[i].gradePoint;
+      }
+
+      // 4. Calculate CGPA and determine academic status
+      const cgpa = totalGradePoints / totalCreditHours;
+
+      let academicStatus = "";
+      if (cgpa >= 3.70) {
+        academicStatus = "Dean's List";
+      } else if (cgpa >= 3.00) {
+        academicStatus = "Good";
+      } else if (cgpa >= 2.00) {
+        academicStatus = "Satisfactory";
+      } else {
+        academicStatus = "Probation";
+      }
+
+      // 5. Display the results
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+      resultDiv.innerHTML = `
+        <p><strong>Student Name:</strong> ${studentName}</p>
+        <p><strong>Total Credit Hours:</strong> ${totalCreditHours}</p>
+        <p><strong>Total Grade Points:</strong> ${totalGradePoints.toFixed(2)}</p>
+        <p><strong>CGPA:</strong> ${cgpa.toFixed(2)}</p>
+        <p><strong>Academic Status:</strong> ${academicStatus}</p>
+      `;
+
+      // Bonus: Ask if the student wants to clear everything and calculate again
+      setTimeout(() => {
+        if (confirm("Do you want to calculate again?")) {
+          resetForm();
+        }
+      }, 300);
+    }
+
+    // Helper function to clear inputs and reset to 1 empty row
+    function resetForm() {
+      document.getElementById("studentName").value = "";
+      document.getElementById("courseList").innerHTML = `
+        <label><strong>Courses (Credit Hours & Grade Points):</strong></label>
+        <div class="course-row">
+          <input type="number" class="credit-input" placeholder="Credit Hours (e.g., 3)" min="1">
+          <input type="number" class="grade-input" placeholder="Grade Point (e.g., 3.50)" step="0.01" min="0" max="4">
+        </div>
+      `;
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "";
+      resultDiv.style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
+
