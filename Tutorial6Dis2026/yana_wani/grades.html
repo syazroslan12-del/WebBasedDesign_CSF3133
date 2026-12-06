@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 4: Grade Checker and Times Table</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    .card {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 12px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Exercise 4: Grade Checker and Times Table</h1>
+
+  <!-- Part A -->
+  <div class="card">
+    <h2>Part A: Grade Checker (if / else)</h2>
+    <button onclick="checkGrade()">Enter Mark</button>
+    <p><strong>Result:</strong> <span id="gradeOutput">-</span></p>
+  </div>
+
+  <!-- Part B & Bonus -->
+  <div class="card">
+    <h2>Part B: Times Table & Sum (for & while loops)</h2>
+    <button onclick="generateTable()">Enter Number (n)</button>
+    <pre id="tableOutput">Click the button to enter a number...</pre>
+  </div>
+
+  <script>
+    // Part A: if / else
+    function checkGrade() {
+      let input = prompt("Enter a mark (0-100):");
+      let mark = Number(input);
+      let grade;
+
+      if (input === null || input.trim() === "" || isNaN(mark) || mark < 0 || mark > 100) {
+        grade = "Invalid mark";
+      } else if (mark >= 80) {
+        grade = "A";
+      } else if (mark >= 65) {
+        grade = "B";
+      } else if (mark >= 50) {
+        grade = "C";
+      } else {
+        grade = "F";
+      }
+
+      document.getElementById("gradeOutput").textContent = grade;
+    }
+
+    // Part B: for loop + Bonus: while loop
+    function generateTable() {
+      let input = prompt("Enter a number (n):");
+      let n = parseInt(input);
+
+      if (isNaN(n)) {
+        document.getElementById("tableOutput").textContent = "Please enter a valid number.";
+        return;
+      }
+
+      // 1. Times table from 1 to 12 using a for loop
+      let output = `Times Table for ${n}:\n`;
+      for (let i = 1; i <= 12; i++) {
+        output += `${n} x ${i} = ${n * i}\n`;
+      }
+
+      // 2. Bonus: Sum 1 + 2 + ... + n using a while loop
+      let sum = 0;
+      let count = 1;
+      while (count <= n) {
+        sum += count;
+        count++;
+      }
+
+      output += `\nBonus (Sum from 1 to ${n}): ${sum}`;
+      document.getElementById("tableOutput").textContent = output;
+    }
+  </script>
+
+</body>
+</html>
